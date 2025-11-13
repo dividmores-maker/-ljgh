@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الكنيسة</title>
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  background-color: #F6F3EE;
+  color: #2B2B2B;
+  direction: rtl;
+}
+header {
+  background-color: #2B2B2B;
+  color: #fff;
+  padding: 15px 5%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+header h1 {
+  color: #C8A951;
+  font-weight: 700;
+  font-size: 22px;
+}
+nav a {
+  color: #fff;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover {
+  color: #C8A951;
+}
+.section {
+  padding: 40px 10%;
+}
+.section h2 {
+  color: #2B2B2B;
+  font-size: 28px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #C8A951;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.dashboard-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.form-card {
+  background-color: #F6F3EE;
+  padding: 20px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.form-card:hover {
+  transform: translateY(-5px);
+}
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+  justify-content: center;
+}
+.news-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  width: 250px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.news-card h3 {
+  color: #C8A951;
+  margin-bottom: 10px;
+}
+.news-card p {
+  color: #2B2B2B;
+  font-size: 15px;
+}
+form input[type="text"], form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 2px solid #C8A951;
+  background-color: #fff;
+  color: #2B2B2B;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+form input[type="text"]:focus, form textarea:focus {
+  border-color: #7A6C4D;
+  box-shadow: 0 6px 15px rgba(200,169,81,0.3);
+}
+form button {
+  background-color: #C8A951;
+  color: #2B2B2B;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+form button:hover {
+  background-color: #7A6C4D;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>لوحة تحكم الكنيسة</h1>
+  <nav>
+    <a href="index.html">الصفحة الرئيسية</a>
+  </nav>
+</header>
+
+<!-- الأخبار -->
+<section class="section">
+  <h2>آخر الأخبار</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة خبر جديد</h3>
+      <form id="news-form">
+        <input type="text" id="news-title" placeholder="عنوان الخبر" required>
+        <textarea id="news-content" placeholder="محتوى الخبر" required></textarea>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="news-list" class="cards-container"></div>
+  </div>
+</section>
+
+<!-- القداسات -->
+<section class="section">
+  <h2>القداسات</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة قداس</h3>
+      <form id="masses-form">
+        <input type="text" id="mass-title" placeholder="اسم القداس" required>
+        <input type="text" id="mass-time" placeholder="وقت القداس" required>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="masses-list" class="cards-container"></div>
+  </div>
+</section>
+
+<!-- العظات -->
+<section class="section">
+  <h2>العظات</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة عظة</h3>
+      <form id="sermons-form">
+        <input type="text" id="sermon-title" placeholder="عنوان العظة" required>
+        <textarea id="sermon-content" placeholder="محتوى العظة" required></textarea>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="sermons-list" class="cards-container"></div>
+  </div>
+</section>
+
+<!-- معرض الصور -->
+<section class="section">
+  <h2>معرض الصور</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة صورة</h3>
+      <form id="gallery-form">
+        <input type="text" id="image-url" placeholder="رابط الصورة" required>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="gallery-list" class="cards-container"></div>
+  </div>
+</section>
+
+<!-- الخدمات -->
+<section class="section">
+  <h2>الخدمات</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة خدمة</h3>
+      <form id="services-form">
+        <input type="text" id="service-title" placeholder="اسم الخدمة" required>
+        <textarea id="service-content" placeholder="محتوى الخدمة" required></textarea>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="services-list" class="cards-container"></div>
+  </div>
+</section>
+
+<script>
+// ======= Dashboard JS =======
+
+// الأخبار
+const newsForm = document.getElementById('news-form');
+const newsList = document.getElementById('news-list');
+newsForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('news-title').value;
+  const content = document.getElementById('news-content').value;
+  addCard(newsList, title, content);
+  newsForm.reset();
+});
+
+// القداسات
+const massesForm = document.getElementById('masses-form');
+const massesList = document.getElementById('masses-list');
+massesForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('mass-title').value;
+  const time = document.getElementById('mass-time').value;
+  addCard(massesList, title, time);
+  massesForm.reset();
+});
+
+// العظات
+const sermonsForm = document.getElementById('sermons-form');
+const sermonsList = document.getElementById('sermons-list');
+sermonsForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('sermon-title').value;
+  const content = document.getElementById('sermon-content').value;
+  addCard(sermonsList, title, content);
+  sermonsForm.reset();
+});
+
+// معرض الصور
+const galleryForm = document.getElementById('gallery-form');
+const galleryList = document.getElementById('gallery-list');
+galleryForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const url = document.getElementById('image-url').value;
+  const card = document.createElement('div');
+  card.className = 'news-card';
+  card.innerHTML = `<img src="${url}" alt="صورة" style="width:100%;border-radius:10px;">
+  <button onclick="this.parentElement.remove()">حذف</button>`;
+  galleryList.appendChild(card);
+  galleryForm.reset();
+});
+
+// الخدمات
+const servicesForm = document.getElementById('services-form');
+const servicesList = document.getElementById('services-list');
+servicesForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('service-title').value;
+  const content = document.getElementById('service-content').value;
+  addCard(servicesList, title, content);
+  servicesForm.reset();
+});
+
+// دالة عامة لإضافة Cards
+function addCard(container, title, content){
+  const card = document.createElement('div');
+  card.className = 'news-card';
+  card.innerHTML = `
+    <h3>${title}</h3>
+    <p>${content}</p>
+    <button onclick="this.parentElement.remove()">حذف</button>
+  `;
+  container.appendChild(card);
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الكنيسة</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>لوحة تحكم الكنيسة</h1>
+    <nav>
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <h2>آخر الأخبار</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة خبر جديد</h3>
+      <form id="news-form">
+        <input type="text" id="news-title" placeholder="عنوان الخبر" required>
+        <textarea id="news-content" placeholder="محتوى الخبر" required></textarea>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="news-list" class="cards-container"></div>
+  </div>
+</section>
+
+<section class="section light">
+  <h2>القداسات</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة قداس</h3>
+      <form id="masses-form">
+        <input type="text" id="mass-title" placeholder="اسم القداس" required>
+        <input type="text" id="mass-time" placeholder="وقت القداس" required>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="masses-list" class="cards-container"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>العظات</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة عظة</h3>
+      <form id="sermons-form">
+        <input type="text" id="sermon-title" placeholder="عنوان العظة" required>
+        <textarea id="sermon-content" placeholder="محتوى العظة" required></textarea>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="sermons-list" class="cards-container"></div>
+  </div>
+</section>
+
+<section class="section light">
+  <h2>معرض الصور</h2>
+  <div class="dashboard-section">
+    <div class="form-card">
+      <h3>إضافة صورة</h3>
+      <form id="gallery-form">
+        <input type="text" id="image-url" placeholder="رابط الصورة" required>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+    <div id="gallery-list" class="cards-container"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
